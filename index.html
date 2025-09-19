@@ -8,6 +8,8 @@
     <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
     <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css" />
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -21,17 +23,17 @@
         <ion-content class="ion-padding">
             <ion-grid>
                 <ion-row>
-                    <ion-col  size-md="6" offset-md="3">
+                    <ion-col size-md="6" offset-md="3">
                         <ion-card>
                             <ion-card-header>
                                 <ion-card-title>Nouvelle depense</ion-card-title>
                             </ion-card-header>
 
                             <ion-card-content>
-                                <ion-input type="text" label="Intitulé"></ion-input>
-                                <ion-input type="number" label="Montant"></ion-input>
+                                <ion-input type="text" label="Intitulé" id="intitule"></ion-input>
+                                <ion-input type="number" label="Montant" id="montant"></ion-input>
 
-                                <ion-select placeholder="Categorie">
+                                <ion-select placeholder="Categorie" id="categorie">
                                     <ion-select-option value="Alimentation">🍔 Alimentation</ion-select-option>
                                     <ion-select-option value="Transport">🚌 Transport</ion-select-option>
                                     <ion-select-option value="Loisirs">🎮 Loisirs</ion-select-option>
@@ -43,7 +45,7 @@
                                 <!-- Buttons side by side -->
                                 <ion-row class="ion-justify-content-end">
                                     <ion-col size="auto">
-                                        <ion-button fill="outline" color="success">
+                                        <ion-button fill="outline" color="success" id="btn-add">
                                             <ion-icon name="add-outline" slot="start"></ion-icon>
                                             Ajouter
                                         </ion-button>
@@ -56,10 +58,15 @@
                                         </ion-button>
                                     </ion-col>
                                 </ion-row>
-
                             </ion-card-content>
-
                         </ion-card>
+                        <ion-list>
+                            <ion-item>
+                                <ion-badge class="category-badge" color="medium">💼 Aucune dépense</ion-badge>
+                                <ion-label>Aucune dépense enregistrée</ion-label>
+                            </ion-item>
+                        </ion-list>
+                        <strong>Total des dépenses : <span>... $</span></strong>
                     </ion-col>
                 </ion-row>
         </ion-content>
